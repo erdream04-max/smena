@@ -1,0 +1,2443 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Смена — гончарная студия</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #f7f3ee;
+            color: #2c2a28;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            min-height: 100dvh;
+        }
+
+        #app {
+            max-width: 420px;
+            width: 100%;
+            background: #fcf9f6;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.06);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Screens */
+        .screen {
+            display: none;
+            flex-direction: column;
+            flex: 1;
+            padding: 20px 20px 24px;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .screen-scroll {
+            flex: 1;
+            overflow-y: auto;
+            padding-bottom: 8px;
+        }
+
+        .screen-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .screen-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .screen-scroll::-webkit-scrollbar-thumb {
+            background: #d4c9bf;
+            border-radius: 8px;
+        }
+
+        /* Typography */
+        .brand {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: #3d3530;
+        }
+
+        .brand-emoji {
+            font-size: 30px;
+            margin-right: 4px;
+        }
+
+        .subtitle {
+            font-size: 15px;
+            color: #7a6e64;
+            margin-top: 4px;
+            font-weight: 400;
+        }
+
+        .section-title {
+            font-size: 17px;
+            font-weight: 600;
+            color: #3d3530;
+            margin: 18px 0 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title:first-of-type {
+            margin-top: 4px;
+        }
+
+        .page-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #3d3530;
+            margin-bottom: 16px;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
+            touch-action: manipulation;
+            width: 100%;
+            text-align: center;
+            background: #e8e0d8;
+            color: #3d3530;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-primary {
+            background: #8b7a6b;
+            color: #fff;
+        }
+
+        .btn-primary:active {
+            background: #7a6a5c;
+        }
+
+        .btn-success {
+            background: #6b8f7a;
+            color: #fff;
+        }
+
+        .btn-success:active {
+            background: #5c7d6b;
+        }
+
+        .btn-danger {
+            background: #c97a6a;
+            color: #fff;
+        }
+
+        .btn-danger:active {
+            background: #b86a5a;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #d4c9bf;
+            color: #3d3530;
+        }
+
+        .btn-outline:active {
+            background: #f0ebe6;
+        }
+
+        .btn-sm {
+            padding: 8px 14px;
+            font-size: 14px;
+            border-radius: 10px;
+            width: auto;
+        }
+
+        .btn-login {
+            padding: 18px 20px;
+            border-radius: 16px;
+            font-size: 17px;
+            justify-content: flex-start;
+            background: #f0ebe6;
+            border: 1.5px solid transparent;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .btn-login:active {
+            background: #e8e0d8;
+        }
+
+        .btn-login .emoji-big {
+            font-size: 28px;
+            margin-right: 12px;
+        }
+
+        .btn-login .label-main {
+            font-weight: 600;
+            font-size: 17px;
+        }
+
+        .btn-login .label-desc {
+            font-weight: 400;
+            font-size: 14px;
+            color: #7a6e64;
+            display: block;
+            margin-top: 2px;
+        }
+
+        .btn-login .label-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .btn-end-shift {
+            background: #3d3530;
+            color: #fff;
+            padding: 18px;
+            border-radius: 16px;
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 8px;
+            box-shadow: 0 4px 12px rgba(61, 53, 48, 0.15);
+        }
+
+        .btn-end-shift:active {
+            background: #2d2723;
+        }
+
+        .btn-icon-only {
+            padding: 8px 12px;
+            width: auto;
+            font-size: 14px;
+            background: transparent;
+            color: #7a6e64;
+            border-radius: 8px;
+        }
+
+        .btn-icon-only:active {
+            background: #f0ebe6;
+        }
+
+        .btn-icon-only-danger {
+            color: #c97a6a;
+        }
+
+        .btn-icon-only-danger:active {
+            background: #f5e8e4;
+        }
+
+        /* Login screen */
+        .login-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 32px 8px;
+        }
+
+        .login-brand {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .login-brand .brand {
+            font-size: 34px;
+        }
+
+        .login-brand .subtitle {
+            font-size: 17px;
+            margin-top: 6px;
+            color: #a09084;
+        }
+
+        .login-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            max-width: 340px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #ede8e2;
+            margin-bottom: 16px;
+            flex-shrink: 0;
+        }
+
+        .header-left {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .header-left .brand {
+            font-size: 24px;
+        }
+
+        .header-left .subtitle {
+            font-size: 14px;
+            margin-top: 2px;
+            color: #7a6e64;
+        }
+
+        .header-left .shift-msg {
+            font-size: 14px;
+            background: #f0ebe6;
+            padding: 8px 14px;
+            border-radius: 10px;
+            margin-top: 8px;
+            color: #3d3530;
+            border-left: 3px solid #b8a89a;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+            margin-left: 12px;
+        }
+
+        /* Task items */
+        .task-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 4px;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+            border: 1px solid #f0ebe6;
+            transition: border-color 0.15s, opacity 0.2s;
+        }
+
+        .task-item.highlight {
+            border-left: 4px solid #c97a6a;
+            background: #fdf8f6;
+        }
+
+        .task-item.highlight-danger {
+            border-left: 4px solid #d45a4a;
+            background: #fdf5f2;
+        }
+
+        .task-item.completed {
+            opacity: 0.55;
+        }
+
+        .task-item.completed .task-text {
+            text-decoration: line-through;
+            color: #8a7e74;
+        }
+
+        .task-check {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            border: 2px solid #d4c9bf;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            cursor: pointer;
+            transition: background 0.15s, border-color 0.15s;
+            font-size: 14px;
+            color: transparent;
+            touch-action: manipulation;
+        }
+
+        .task-check.checked {
+            background: #6b8f7a;
+            border-color: #6b8f7a;
+            color: #fff;
+        }
+
+        .task-check:active {
+            transform: scale(0.92);
+        }
+
+        .task-body {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .task-text {
+            font-size: 16px;
+            line-height: 1.4;
+            word-break: break-word;
+            color: #2c2a28;
+        }
+
+        .task-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 10px;
+            margin-top: 4px;
+            font-size: 12px;
+            color: #8a7e74;
+        }
+
+        .task-meta .tag {
+            background: #f0ebe6;
+            padding: 1px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            color: #5a4e44;
+            display: inline-block;
+        }
+
+        .task-meta .tag-danger {
+            background: #f5e0da;
+            color: #b85a4a;
+        }
+
+        .task-meta .tag-warning {
+            background: #f5edd6;
+            color: #a0884a;
+        }
+
+        .task-meta .tag-handover {
+            background: #dce8e0;
+            color: #3d6b5a;
+        }
+
+        .task-actions {
+            display: flex;
+            gap: 4px;
+            flex-shrink: 0;
+            margin-left: 4px;
+        }
+
+        .task-actions .btn {
+            padding: 4px 10px;
+            font-size: 12px;
+            border-radius: 8px;
+            width: auto;
+            min-height: 32px;
+        }
+
+        /* End shift */
+        .shift-task-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0ebe6;
+        }
+
+        .shift-task-option .task-text {
+            flex: 1;
+            font-size: 15px;
+        }
+
+        .shift-task-option .options {
+            display: flex;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .shift-task-option .options .btn {
+            padding: 4px 10px;
+            font-size: 12px;
+            border-radius: 8px;
+            width: auto;
+            min-height: 30px;
+            background: #f0ebe6;
+            color: #3d3530;
+            border: 1.5px solid transparent;
+        }
+
+        .shift-task-option .options .btn.selected {
+            background: #8b7a6b;
+            color: #fff;
+            border-color: #8b7a6b;
+        }
+
+        .shift-task-option .options .btn.selected-handover {
+            background: #6b8f7a;
+            color: #fff;
+            border-color: #6b8f7a;
+        }
+
+        .shift-task-option .options .btn.selected-cancel {
+            background: #c97a6a;
+            color: #fff;
+            border-color: #c97a6a;
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 15px;
+            font-weight: 500;
+            color: #3d3530;
+            margin-bottom: 6px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1.5px solid #e8e0d8;
+            border-radius: 12px;
+            font-size: 16px;
+            background: #fff;
+            color: #2c2a28;
+            transition: border-color 0.15s;
+            font-family: inherit;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #b8a89a;
+        }
+
+        .form-input::placeholder {
+            color: #b0a498;
+        }
+
+        textarea.form-input {
+            min-height: 90px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        .form-radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 4px;
+        }
+
+        .form-radio-group .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            background: #f7f3ee;
+            border-radius: 10px;
+            border: 1.5px solid transparent;
+            cursor: pointer;
+            transition: background 0.15s, border-color 0.15s;
+            font-size: 15px;
+            touch-action: manipulation;
+        }
+
+        .form-radio-group .radio-option.selected {
+            background: #ede8e2;
+            border-color: #b8a89a;
+        }
+
+        .form-radio-group .radio-option input[type="radio"] {
+            display: none;
+        }
+
+        .form-radio-group .radio-option .radio-dot {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 2px solid #d4c9bf;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .form-radio-group .radio-option.selected .radio-dot {
+            border-color: #8b7a6b;
+        }
+
+        .form-radio-group .radio-option.selected .radio-dot::after {
+            content: '';
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #8b7a6b;
+        }
+
+        .form-date-input {
+            margin-top: 10px;
+        }
+
+        .form-date-input input[type="date"] {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1.5px solid #e8e0d8;
+            border-radius: 12px;
+            font-size: 16px;
+            background: #fff;
+            color: #2c2a28;
+            font-family: inherit;
+        }
+
+        .form-date-input input[type="date"]:focus {
+            outline: none;
+            border-color: #b8a89a;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .form-actions .btn {
+            flex: 1;
+        }
+
+        .form-actions .btn-secondary {
+            background: #f0ebe6;
+            color: #3d3530;
+        }
+
+        .form-actions .btn-secondary:active {
+            background: #e8e0d8;
+        }
+
+        /* Recurring card */
+        .recurring-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            background: #fff;
+            border-radius: 12px;
+            border: 1px solid #f0ebe6;
+            margin-bottom: 8px;
+        }
+
+        .recurring-card .info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .recurring-card .info .title {
+            font-size: 16px;
+            font-weight: 500;
+            color: #2c2a28;
+        }
+
+        .recurring-card .info .freq {
+            font-size: 13px;
+            color: #7a6e64;
+            margin-top: 2px;
+        }
+
+        .recurring-card .actions {
+            display: flex;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        /* Utilities */
+        .mt-8 {
+            margin-top: 8px;
+        }
+        .mt-12 {
+            margin-top: 12px;
+        }
+        .mt-16 {
+            margin-top: 16px;
+        }
+        .mt-20 {
+            margin-top: 20px;
+        }
+        .mb-8 {
+            margin-bottom: 8px;
+        }
+        .mb-12 {
+            margin-bottom: 12px;
+        }
+        .gap-8 {
+            gap: 8px;
+        }
+        .flex-col {
+            display: flex;
+            flex-direction: column;
+        }
+        .flex-1 {
+            flex: 1;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .text-muted {
+            color: #8a7e74;
+        }
+        .text-sm {
+            font-size: 14px;
+        }
+        .font-medium {
+            font-weight: 500;
+        }
+
+        .empty-state {
+            padding: 24px 8px;
+            text-align: center;
+            color: #b0a498;
+            font-size: 15px;
+        }
+
+        .badge-count {
+            background: #d4c9bf;
+            color: #3d3530;
+            border-radius: 20px;
+            padding: 0 12px;
+            font-size: 13px;
+            font-weight: 600;
+            min-width: 24px;
+            text-align: center;
+            line-height: 24px;
+        }
+
+        .divider {
+            height: 1px;
+            background: #ede8e2;
+            margin: 16px 0;
+        }
+
+        .completed-list-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #7a6e64;
+            font-size: 14px;
+            cursor: pointer;
+            padding: 6px 0;
+            touch-action: manipulation;
+        }
+
+        .completed-list-toggle:active {
+            opacity: 0.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 440px) {
+            .screen {
+                padding: 16px 16px 20px;
+            }
+            .task-item {
+                padding: 10px 12px;
+            }
+            .btn-login {
+                padding: 16px 18px;
+            }
+            .header-left .brand {
+                font-size: 22px;
+            }
+            .shift-task-option {
+                flex-wrap: wrap;
+            }
+            .shift-task-option .options {
+                width: 100%;
+                justify-content: flex-end;
+            }
+        }
+
+        @media (min-width: 600px) {
+            #app {
+                border-radius: 20px;
+                margin: 16px 0;
+                min-height: auto;
+                max-height: 95vh;
+                box-shadow: 0 8px 40px rgba(0, 0, 0, 0.08);
+            }
+            .screen-scroll {
+                max-height: calc(95vh - 120px);
+            }
+        }
+
+        /* Scrollable for end shift */
+        .scrollable-list {
+            max-height: 300px;
+            overflow-y: auto;
+            margin: 6px 0 12px;
+            padding-right: 4px;
+        }
+
+        .scrollable-list::-webkit-scrollbar {
+            width: 4px;
+        }
+        .scrollable-list::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .scrollable-list::-webkit-scrollbar-thumb {
+            background: #d4c9bf;
+            border-radius: 8px;
+        }
+
+        /* Selection highlight for shift tasks */
+        .shift-task-option .options .btn:active {
+            transform: scale(0.95);
+        }
+
+        /* extra */
+        .inline-flex {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .w-full {
+            width: 100%;
+        }
+        .justify-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+
+        <!-- ==================== LOGIN SCREEN ==================== -->
+        <div id="screen-login" class="screen active">
+            <div class="login-wrapper">
+                <div class="login-brand">
+                    <div class="brand"><span class="brand-emoji">🏺</span> СМЕНА</div>
+                    <div class="subtitle">Ты сегодня...</div>
+                </div>
+                <div class="login-buttons">
+                    <button class="btn btn-login" data-role="master">
+                        <span class="emoji-big">🏠</span>
+                        <span class="label-wrap">
+                            <span class="label-main">Мастер этой студии</span>
+                            <span class="label-desc">Управление задачами и регулярными делами</span>
+                        </span>
+                    </button>
+                    <button class="btn btn-login" data-role="guest">
+                        <span class="emoji-big">🚶</span>
+                        <span class="label-wrap">
+                            <span class="label-main">Мастер из другой студии</span>
+                            <span class="label-desc">Выполнение и добавление текущих дел</span>
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== MAIN SCREEN ==================== -->
+        <div id="screen-main" class="screen">
+            <div class="header">
+                <div class="header-left">
+                    <div class="brand"><span class="brand-emoji">🏺</span> СМЕНА</div>
+                    <div class="subtitle" id="main-user-label">Ты: мастер этой студии</div>
+                    <div id="shift-message-banner" style="display:none;" class="shift-msg">
+                        💬 <span id="shift-message-text"></span>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button class="btn btn-icon-only" id="btn-logout">Выйти</button>
+                </div>
+            </div>
+
+            <div class="screen-scroll" id="main-scroll">
+                <!-- Attention -->
+                <div id="attention-section" style="display:none;">
+                    <div class="section-title">🔴 Требует внимания</div>
+                    <div class="task-list" id="attention-list"></div>
+                </div>
+
+                <!-- Today -->
+                <div class="section-title">☀️ Сегодня</div>
+                <div class="task-list" id="today-list"></div>
+
+                <!-- Recurring -->
+                <div id="recurring-section" style="display:none;">
+                    <div class="section-title">🔄 Регулярное</div>
+                    <div class="task-list" id="recurring-list"></div>
+                </div>
+
+                <!-- Message from previous shift (shown at top of main) -->
+            </div>
+
+            <!-- Bottom buttons -->
+            <div style="flex-shrink:0; padding-top:12px; border-top:1px solid #ede8e2; margin-top:4px;">
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button class="btn btn-primary" id="btn-add-task" style="flex:1; min-width:100px;">＋ Добавить дело</button>
+                    <button class="btn btn-outline" id="btn-all-active" style="flex:1; min-width:100px; display:none;">📋 Все активные</button>
+                    <button class="btn btn-outline" id="btn-recurring" style="flex:1; min-width:100px; display:none;">⚙️ Регулярные</button>
+                </div>
+                <button class="btn btn-end-shift" id="btn-end-shift">🌙 Завершить смену</button>
+            </div>
+        </div>
+
+        <!-- ==================== ADD TASK SCREEN ==================== -->
+        <div id="screen-add-task" class="screen">
+            <div class="header" style="border-bottom:none; margin-bottom:8px; padding-bottom:0;">
+                <div class="header-left">
+                    <div class="brand" style="font-size:22px;">➕ Новое дело</div>
+                </div>
+                <div class="header-right">
+                    <button class="btn btn-icon-only" id="btn-add-cancel">Отмена</button>
+                </div>
+            </div>
+            <div class="screen-scroll">
+                <div class="form-group">
+                    <label class="form-label">Что нужно сделать?</label>
+                    <input type="text" class="form-input" id="add-task-text" placeholder="Например: проверить запас белой глины">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Когда это нужно сделать?</label>
+                    <div class="form-radio-group" id="due-type-group">
+                        <label class="radio-option selected" data-value="today">
+                            <span class="radio-dot"></span> Сегодня
+                            <input type="radio" name="dueType" value="today" checked>
+                        </label>
+                        <label class="radio-option" data-value="next_shift">
+                            <span class="radio-dot"></span> Следующая смена
+                            <input type="radio" name="dueType" value="next_shift">
+                        </label>
+                        <label class="radio-option" data-value="custom">
+                            <span class="radio-dot"></span> Выбрать дату
+                            <input type="radio" name="dueType" value="custom">
+                        </label>
+                    </div>
+                    <div class="form-date-input" id="custom-date-wrapper" style="display:none;">
+                        <input type="date" class="form-input" id="add-task-date">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Важность</label>
+                    <div class="form-radio-group" id="priority-group">
+                        <label class="radio-option" data-value="high">
+                            <span class="radio-dot"></span> Срочно
+                            <input type="radio" name="priority" value="high">
+                        </label>
+                        <label class="radio-option selected" data-value="normal">
+                            <span class="radio-dot"></span> Обычно
+                            <input type="radio" name="priority" value="normal" checked>
+                        </label>
+                        <label class="radio-option" data-value="low">
+                            <span class="radio-dot"></span> Не срочно
+                            <input type="radio" name="priority" value="low">
+                        </label>
+                    </div>
+                </div>
+
+                <button class="btn btn-success" id="btn-add-task-submit">Добавить дело</button>
+            </div>
+        </div>
+
+        <!-- ==================== END SHIFT SCREEN ==================== -->
+        <div id="screen-end-shift" class="screen">
+            <div class="header" style="border-bottom:none; margin-bottom:8px; padding-bottom:0;">
+                <div class="header-left">
+                    <div class="brand" style="font-size:22px;">🌙 Завершение смены</div>
+                </div>
+                <div class="header-right">
+                    <button class="btn btn-icon-only" id="btn-end-cancel">Назад</button>
+                </div>
+            </div>
+            <div class="screen-scroll">
+                <div class="form-group">
+                    <div class="justify-between">
+                        <span class="form-label" style="margin-bottom:0;">✅ Выполнено сегодня</span>
+                        <span class="badge-count" id="completed-count">0</span>
+                    </div>
+                    <div class="mt-8">
+                        <span class="completed-list-toggle" id="toggle-completed-list">▼ Показать выполненные</span>
+                        <div id="completed-list" style="display:none; margin-top:8px;">
+                            <div class="task-list" id="completed-tasks-list"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="form-group">
+                    <label class="form-label">⏳ Осталось незавершённым</label>
+                    <div id="active-shift-tasks">
+                        <div class="empty-state">Нет активных задач</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">💬 Сообщение следующей смене</label>
+                    <textarea class="form-input" id="shift-message-input" placeholder="Например: сегодня была большая группа, поэтому полку не успели разобрать."></textarea>
+                </div>
+
+                <button class="btn btn-end-shift" id="btn-end-shift-submit" style="margin-top:4px;">Завершить смену</button>
+            </div>
+        </div>
+
+        <!-- ==================== ALL ACTIVE TASKS SCREEN ==================== -->
+        <div id="screen-all-active" class="screen">
+            <div class="header" style="border-bottom:none; margin-bottom:8px; padding-bottom:0;">
+                <div class="header-left">
+                    <div class="brand" style="font-size:22px;">📋 Все активные дела</div>
+                </div>
+                <div class="header-right">
+                    <button class="btn btn-icon-only" id="btn-all-back">Назад</button>
+                </div>
+            </div>
+            <div class="screen-scroll">
+                <div class="section-title">🔥 Передаются уже давно</div>
+                <div id="high-handover-list">
+                    <div class="empty-state">Нет таких задач</div>
+                </div>
+
+                <div class="section-title" style="margin-top:20px;">📌 Остальные активные дела</div>
+                <div id="other-active-list">
+                    <div class="empty-state">Нет активных задач</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== RECURRING TASKS SCREEN ==================== -->
+        <div id="screen-recurring" class="screen">
+            <div class="header" style="border-bottom:none; margin-bottom:8px; padding-bottom:0;">
+                <div class="header-left">
+                    <div class="brand" style="font-size:22px;">⚙️ Регулярные дела</div>
+                </div>
+                <div class="header-right">
+                    <button class="btn btn-icon-only" id="btn-recurring-back">Назад</button>
+                </div>
+            </div>
+            <div class="screen-scroll">
+                <div id="recurring-list-full">
+                    <div class="empty-state">Нет регулярных дел</div>
+                </div>
+                <button class="btn btn-primary mt-16" id="btn-add-recurring">＋ Добавить регулярное дело</button>
+            </div>
+        </div>
+
+        <!-- ==================== ADD RECURRING TASK SCREEN ==================== -->
+        <div id="screen-add-recurring" class="screen">
+            <div class="header" style="border-bottom:none; margin-bottom:8px; padding-bottom:0;">
+                <div class="header-left">
+                    <div class="brand" style="font-size:22px;">➕ Регулярное дело</div>
+                </div>
+                <div class="header-right">
+                    <button class="btn btn-icon-only" id="btn-add-recurring-cancel">Отмена</button>
+                </div>
+            </div>
+            <div class="screen-scroll">
+                <div class="form-group">
+                    <label class="form-label">Что нужно делать?</label>
+                    <input type="text" class="form-input" id="recurring-text" placeholder="Например: почистить слив">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Как часто?</label>
+                    <div class="form-radio-group" id="recurring-freq-group">
+                        <label class="radio-option selected" data-value="daily">
+                            <span class="radio-dot"></span> Каждый день
+                            <input type="radio" name="recurringFreq" value="daily" checked>
+                        </label>
+                        <label class="radio-option" data-value="every_n">
+                            <span class="radio-dot"></span> Каждые N дней
+                            <input type="radio" name="recurringFreq" value="every_n">
+                        </label>
+                        <label class="radio-option" data-value="weekly">
+                            <span class="radio-dot"></span> Раз в неделю
+                            <input type="radio" name="recurringFreq" value="weekly">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group" id="every-n-wrapper" style="display:none;">
+                    <label class="form-label">Повторять каждые</label>
+                    <input type="number" class="form-input" id="recurring-interval" value="3" min="1" max="30" style="max-width:120px;">
+                    <span class="text-muted text-sm" style="display:inline-block; margin-left:8px;">дня</span>
+                </div>
+
+                <div class="form-group" id="weekly-wrapper" style="display:none;">
+                    <label class="form-label">День недели</label>
+                    <div class="form-radio-group" id="weekly-day-group" style="flex-wrap:wrap;">
+                        <label class="radio-option" data-value="0"><span class="radio-dot"></span> Пн <input type="radio" name="weeklyDay" value="0"></label>
+                        <label class="radio-option" data-value="1"><span class="radio-dot"></span> Вт <input type="radio" name="weeklyDay" value="1"></label>
+                        <label class="radio-option" data-value="2"><span class="radio-dot"></span> Ср <input type="radio" name="weeklyDay" value="2"></label>
+                        <label class="radio-option" data-value="3"><span class="radio-dot"></span> Чт <input type="radio" name="weeklyDay" value="3"></label>
+                        <label class="radio-option selected" data-value="4"><span class="radio-dot"></span> Пт <input type="radio" name="weeklyDay" value="4" checked></label>
+                        <label class="radio-option" data-value="5"><span class="radio-dot"></span> Сб <input type="radio" name="weeklyDay" value="5"></label>
+                        <label class="radio-option" data-value="6"><span class="radio-dot"></span> Вс <input type="radio" name="weeklyDay" value="6"></label>
+                    </div>
+                </div>
+
+                <button class="btn btn-success" id="btn-add-recurring-submit">Добавить регулярное дело</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        // ============================================================
+        // STATE
+        // ============================================================
+        let state = {
+            userRole: null, // 'master' | 'guest'
+            tasks: [],
+            recurringTasks: [],
+            shiftMessage: '',
+            completedToday: 0,
+        };
+
+        const STORAGE_KEY = 'smena_state';
+
+
+        // ============================================================
+        // SUPABASE — общая база приложения
+        // ============================================================
+        const SUPABASE_URL = 'https://fcxfhuhokytzyqsepyiy.supabase.co';
+        const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_sD_h97sUdpu4NGjb8PJLyw_qfh-c6kH';
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+        let supabaseReady = false;
+
+        // app_state uses a simple key/value JSON store.
+        // The shift message is shared between all devices/users of the app.
+        const SHIFT_MESSAGE_STATE_ID = 'shift_message';
+
+        function showAppNotice(message, isError = false) {
+            let notice = document.getElementById('app-notice');
+            if (!notice) {
+                notice = document.createElement('div');
+                notice.id = 'app-notice';
+                notice.style.cssText = 'position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:9999;max-width:calc(100% - 32px);padding:12px 16px;border-radius:12px;color:#fff;background:#3d3530;box-shadow:0 6px 24px rgba(0,0,0,.18);font-size:14px;text-align:center;';
+                document.body.appendChild(notice);
+            }
+            notice.textContent = message;
+            notice.style.background = isError ? '#b85a4a' : '#3d3530';
+            notice.style.display = 'block';
+            clearTimeout(showAppNotice.timer);
+            showAppNotice.timer = setTimeout(() => notice.style.display = 'none', 3500);
+        }
+
+        function fromDbTask(row) {
+            return {
+                id: row.id,
+                text: row.text,
+                status: row.status || 'active',
+                priority: row.priority || 'normal',
+                createdAt: row.created_at ? String(row.created_at).slice(0, 10) : todayStr(),
+                dueType: row.due_type || 'today',
+                dueDate: row.due_date || null,
+                handoverCount: row.handover_count || 0,
+            };
+        }
+
+        function toDbTask(task) {
+            return {
+                text: task.text,
+                status: task.status,
+                priority: task.priority,
+                due_type: task.dueType,
+                due_date: task.dueDate || null,
+                handover_count: task.handoverCount || 0,
+            };
+        }
+
+        function fromDbRegularTask(row) {
+            let frequency;
+            if (row.frequency_type === 'daily') {
+                frequency = { type: 'daily' };
+            } else if (row.frequency_type === 'every_n') {
+                frequency = {
+                    type: 'every_n',
+                    interval: Math.max(1, Number(row.interval_days) || 1),
+                };
+            } else if (row.frequency_type === 'weekly') {
+                frequency = {
+                    type: 'weekly',
+                    dayOfWeek: Number.isInteger(row.weekday) ? row.weekday : 4,
+                };
+            } else {
+                // Safe fallback for a malformed/legacy row.
+                frequency = { type: 'daily' };
+            }
+
+            return {
+                id: row.id,
+                text: row.text,
+                frequency,
+                createdAt: row.created_at ? String(row.created_at) : new Date().toISOString(),
+                lastCompleted: row.last_completed_at ? String(row.last_completed_at).slice(0, 10) : null,
+            };
+        }
+
+        function toDbRegularTask(rt) {
+            return {
+                text: rt.text,
+                frequency_type: rt.frequency.type,
+                interval_days: rt.frequency.type === 'every_n' ? Math.max(1, Number(rt.frequency.interval) || 1) : null,
+                weekday: rt.frequency.type === 'weekly' ? Number(rt.frequency.dayOfWeek) : null,
+                last_completed_at: rt.lastCompleted ? new Date(rt.lastCompleted + 'T12:00:00').toISOString() : null,
+            };
+        }
+
+        async function loadTasksFromSupabase() {
+            const { data, error } = await supabaseClient
+                .from('tasks')
+                .select('*')
+                .order('created_at', { ascending: true });
+            if (error) throw error;
+            state.tasks = (data || []).map(fromDbTask);
+        }
+
+        async function loadRegularTasksFromSupabase() {
+            const { data, error } = await supabaseClient
+                .from('regular_tasks')
+                .select('*')
+                .order('created_at', { ascending: true });
+            if (error) throw error;
+            state.recurringTasks = (data || []).map(fromDbRegularTask);
+        }
+
+        async function loadAppStateFromSupabase() {
+            const { data, error } = await supabaseClient
+                .from('app_state')
+                .select('id, value')
+                .eq('id', SHIFT_MESSAGE_STATE_ID)
+                .maybeSingle();
+            if (error) throw error;
+
+            if (data && data.value !== null && data.value !== undefined) {
+                if (typeof data.value === 'string') {
+                    state.shiftMessage = data.value;
+                } else {
+                    state.shiftMessage = data.value.message || '';
+                }
+            } else {
+                state.shiftMessage = '';
+            }
+        }
+
+        async function saveShiftMessageToSupabase(message) {
+            if (!supabaseReady) return false;
+            const { error } = await supabaseClient
+                .from('app_state')
+                .upsert({
+                    id: SHIFT_MESSAGE_STATE_ID,
+                    value: { message: message || '' },
+                    updated_at: new Date().toISOString(),
+                }, { onConflict: 'id' });
+            if (error) {
+                console.error(error);
+                showAppNotice('Не удалось сохранить сообщение для следующей смены.', true);
+                return false;
+            }
+            return true;
+        }
+
+        async function updateTaskInSupabase(task, changes) {
+            if (!supabaseReady) return false;
+            const { error } = await supabaseClient.from('tasks').update(changes).eq('id', task.id);
+            if (error) {
+                console.error(error);
+                showAppNotice('Не удалось сохранить изменение. Проверьте интернет.', true);
+                return false;
+            }
+            return true;
+        }
+
+        async function updateRegularTaskInSupabase(rt, changes) {
+            if (!supabaseReady) return false;
+            const { error } = await supabaseClient.from('regular_tasks').update(changes).eq('id', rt.id);
+            if (error) {
+                console.error(error);
+                showAppNotice('Не удалось сохранить регулярное дело.', true);
+                return false;
+            }
+            return true;
+        }
+
+        async function loadAllFromSupabase() {
+            await Promise.all([
+                loadTasksFromSupabase(),
+                loadRegularTasksFromSupabase(),
+                loadAppStateFromSupabase(),
+            ]);
+        }
+
+        // ============================================================
+        // HELPERS
+        // ============================================================
+        function generateId() {
+            return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+        }
+
+        function todayStr() {
+            const d = new Date();
+            return d.getFullYear() + '-' +
+                String(d.getMonth() + 1).padStart(2, '0') + '-' +
+                String(d.getDate()).padStart(2, '0');
+        }
+
+        function isToday(dateStr) {
+            return dateStr === todayStr();
+        }
+
+        function formatDate(d) {
+            if (!d) return '';
+            const parts = d.split('-');
+            const months = ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+            return parseInt(parts[2]) + ' ' + months[parseInt(parts[1]) - 1];
+        }
+
+        function formatDateFull(d) {
+            if (!d) return '';
+            const parts = d.split('-');
+            return parts[2] + '.' + parts[1] + '.' + parts[0];
+        }
+
+        function getWeekDayName(day) {
+            const names = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+            return names[day] || '';
+        }
+
+        function getFrequencyLabel(freq) {
+            if (freq.type === 'daily') return 'Каждый день';
+            if (freq.type === 'every_n') return 'Каждые ' + freq.interval + ' дня';
+            if (freq.type === 'weekly') return 'Раз в неделю, ' + getWeekDayName(freq.dayOfWeek);
+            return '';
+        }
+
+        function isRecurringDueToday(rt) {
+            const today = new Date();
+            const freq = rt.frequency;
+            if (freq.type === 'daily') return true;
+            if (freq.type === 'every_n') {
+                const created = new Date(rt.createdAt);
+                const diff = Math.floor((today - created) / (1000 * 60 * 60 * 24));
+                return diff % freq.interval === 0;
+            }
+            if (freq.type === 'weekly') {
+                return today.getDay() === freq.dayOfWeek;
+            }
+            return false;
+        }
+
+        function isRecurringCompletedToday(rt) {
+            if (!rt.lastCompleted) return false;
+            return isToday(rt.lastCompleted);
+        }
+
+        function getPriorityLabel(p) {
+            if (p === 'high') return 'Срочно';
+            if (p === 'low') return 'Не срочно';
+            return 'Обычно';
+        }
+
+        function getStatusLabel(s) {
+            if (s === 'handed_over') return 'Передано';
+            if (s === 'completed') return 'Выполнено';
+            if (s === 'cancelled') return 'Отменено';
+            return 'Активно';
+        }
+
+        function isOverdue(task) {
+            if (task.status !== 'active') return false;
+            if (task.dueType === 'custom' && task.dueDate) {
+                return task.dueDate < todayStr();
+            }
+            return false;
+        }
+
+        function isHighPriority(task) {
+            return task.priority === 'high';
+        }
+
+        function isHandedOver(task) {
+            return task.status === 'handed_over';
+        }
+
+        function isActive(task) {
+            return task.status === 'active';
+        }
+
+        function isCompleted(task) {
+            return task.status === 'completed';
+        }
+
+        function isCancelled(task) {
+            return task.status === 'cancelled';
+        }
+
+        function needsAttention(task) {
+            if (isHandedOver(task)) return true;
+            if (isActive(task) && isHighPriority(task)) return true;
+            if (isActive(task) && isOverdue(task)) return true;
+            return false;
+        }
+
+        function getAttentionReason(task) {
+            if (isHandedOver(task)) return 'Передано с прошлой смены';
+            if (isActive(task) && isHighPriority(task)) return 'Срочно';
+            if (isActive(task) && isOverdue(task)) return 'Просрочено';
+            return '';
+        }
+
+        // ============================================================
+        // STORAGE
+        // ============================================================
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    state = parsed;
+                    return true;
+                }
+            } catch (_) { /* ignore */ }
+            return false;
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (_) { /* ignore */ }
+        }
+
+        function initTestData() {
+            const now = new Date();
+            const id = (s) => 'test_' + Date.now().toString(36) + '_' + s;
+
+            state.tasks = [{
+                id: id('1'),
+                text: 'Проверить рабочие места',
+                status: 'active',
+                priority: 'normal',
+                createdAt: todayStr(),
+                dueType: 'today',
+                dueDate: null,
+                handoverCount: 0,
+            }, {
+                id: id('2'),
+                text: 'Проверить запас белой глины',
+                status: 'active',
+                priority: 'normal',
+                createdAt: todayStr(),
+                dueType: 'today',
+                dueDate: null,
+                handoverCount: 0,
+            }, {
+                id: id('3'),
+                text: 'Разобрать полку после обжига',
+                status: 'active',
+                priority: 'normal',
+                createdAt: todayStr(),
+                dueType: 'today',
+                dueDate: null,
+                handoverCount: 0,
+            }, {
+                id: id('4'),
+                text: 'Проверить верхнюю печь',
+                status: 'active',
+                priority: 'normal',
+                createdAt: todayStr(),
+                dueType: 'today',
+                dueDate: null,
+                handoverCount: 0,
+            }];
+
+            state.recurringTasks = [{
+                id: 'recur_test_1',
+                text: 'Почистить слив',
+                frequency: { type: 'every_n', interval: 3 },
+                createdAt: todayStr(),
+                lastCompleted: null,
+            }];
+
+            state.shiftMessage = '';
+            state.completedToday = 0;
+            saveState();
+        }
+
+        // ============================================================
+        // SCREEN NAVIGATION
+        // ============================================================
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+            // scroll to top
+            const scrollEl = document.querySelector('#' + screenId + ' .screen-scroll');
+            if (scrollEl) scrollEl.scrollTop = 0;
+        }
+
+        // ============================================================
+        // RENDER: MAIN
+        // ============================================================
+        function renderMain() {
+            const userLabel = document.getElementById('main-user-label');
+            if (state.userRole === 'master') {
+                userLabel.textContent = 'Ты: мастер этой студии';
+            } else {
+                userLabel.textContent = 'Ты: мастер из другой студии';
+            }
+
+            // shift message banner
+            const banner = document.getElementById('shift-message-banner');
+            const msgText = document.getElementById('shift-message-text');
+            if (state.shiftMessage && state.shiftMessage.trim()) {
+                banner.style.display = 'block';
+                msgText.textContent = state.shiftMessage;
+            } else {
+                banner.style.display = 'none';
+            }
+
+            // Show/hide master-only buttons
+            const isMaster = state.userRole === 'master';
+            document.getElementById('btn-all-active').style.display = isMaster ? 'flex' : 'none';
+            document.getElementById('btn-recurring').style.display = isMaster ? 'flex' : 'none';
+
+            // Attention
+            const attentionTasks = state.tasks.filter(t => needsAttention(t));
+            const attSection = document.getElementById('attention-section');
+            const attList = document.getElementById('attention-list');
+            if (attentionTasks.length === 0) {
+                attSection.style.display = 'none';
+            } else {
+                attSection.style.display = 'block';
+                attList.innerHTML = '';
+                attentionTasks.forEach(t => {
+                    attList.appendChild(createTaskElement(t, true));
+                });
+            }
+
+            // Today - active tasks not in attention
+            const todayTasks = state.tasks.filter(t => isActive(t) && !needsAttention(t));
+            const todayList = document.getElementById('today-list');
+            if (todayTasks.length === 0) {
+                todayList.innerHTML = '<div class="empty-state">Нет активных дел на сегодня</div>';
+            } else {
+                todayList.innerHTML = '';
+                todayTasks.forEach(t => {
+                    todayList.appendChild(createTaskElement(t, false));
+                });
+                // completed tasks at bottom
+                const completedToday = state.tasks.filter(t => isCompleted(t));
+                if (completedToday.length > 0) {
+                    const divider = document.createElement('div');
+                    divider.style.cssText = 'height:1px; background:#ede8e2; margin:8px 0;';
+                    todayList.appendChild(divider);
+                    completedToday.forEach(t => {
+                        todayList.appendChild(createTaskElement(t, false, true));
+                    });
+                }
+            }
+
+            // Recurring tasks due today
+            const recurringSection = document.getElementById('recurring-section');
+            const recurringList = document.getElementById('recurring-list');
+            const dueToday = state.recurringTasks.filter(rt => isRecurringDueToday(rt));
+            if (dueToday.length === 0) {
+                recurringSection.style.display = 'none';
+            } else {
+                recurringSection.style.display = 'block';
+                recurringList.innerHTML = '';
+                dueToday.forEach(rt => {
+                    recurringList.appendChild(createRecurringTaskElement(rt));
+                });
+            }
+
+            // Update completed count in end shift screen
+            const completedCount = state.tasks.filter(t => isCompleted(t)).length;
+            document.getElementById('completed-count').textContent = completedCount;
+        }
+
+        // ============================================================
+        // CREATE TASK ELEMENT
+        // ============================================================
+        function createTaskElement(task, isAttention, isCompletedTask) {
+            const div = document.createElement('div');
+            div.className = 'task-item';
+            if (isAttention) {
+                const reason = getAttentionReason(task);
+                if (reason === 'Срочно') div.classList.add('highlight');
+                else if (reason === 'Просрочено') div.classList.add('highlight-danger');
+                else div.classList.add('highlight');
+            }
+            if (isCompleted(task) || isCompletedTask) {
+                div.classList.add('completed');
+            }
+
+            // Checkbox
+            const check = document.createElement('div');
+            check.className = 'task-check' + (isCompleted(task) ? ' checked' : '');
+            check.textContent = '✓';
+            check.addEventListener('click', function(e) {
+                e.stopPropagation();
+                toggleTask(task.id);
+            });
+            div.appendChild(check);
+
+            // Body
+            const body = document.createElement('div');
+            body.className = 'task-body';
+
+            const text = document.createElement('div');
+            text.className = 'task-text';
+            text.textContent = task.text;
+            body.appendChild(text);
+
+            const meta = document.createElement('div');
+            meta.className = 'task-meta';
+
+            if (isAttention) {
+                const reason = getAttentionReason(task);
+                if (reason) {
+                    const tag = document.createElement('span');
+                    tag.className = 'tag tag-danger';
+                    tag.textContent = reason;
+                    meta.appendChild(tag);
+                }
+            }
+
+            if (task.priority === 'high' && !isAttention) {
+                const tag = document.createElement('span');
+                tag.className = 'tag tag-danger';
+                tag.textContent = 'Срочно';
+                meta.appendChild(tag);
+            }
+
+            if (task.priority === 'low' && !isAttention) {
+                const tag = document.createElement('span');
+                tag.className = 'tag';
+                tag.textContent = 'Не срочно';
+                meta.appendChild(tag);
+            }
+
+            if (task.dueType === 'custom' && task.dueDate) {
+                const tag = document.createElement('span');
+                tag.className = 'tag';
+                tag.textContent = 'до ' + formatDate(task.dueDate);
+                meta.appendChild(tag);
+            }
+
+            if (task.dueType === 'next_shift' && isActive(task)) {
+                const tag = document.createElement('span');
+                tag.className = 'tag tag-warning';
+                tag.textContent = 'На следующую смену';
+                meta.appendChild(tag);
+            }
+
+            if (task.handoverCount > 0) {
+                const tag = document.createElement('span');
+                tag.className = 'tag tag-handover';
+                tag.textContent = 'Передаётся ' + task.handoverCount + ' ' + getDeclension(task.handoverCount, 'раз',
+                'раза', 'раз');
+                meta.appendChild(tag);
+            }
+
+            if (isCompleted(task)) {
+                const tag = document.createElement('span');
+                tag.className = 'tag';
+                tag.textContent = 'Выполнено';
+                meta.appendChild(tag);
+            }
+
+            if (isCancelled(task)) {
+                const tag = document.createElement('span');
+                tag.className = 'tag';
+                tag.textContent = 'Отменено';
+                meta.appendChild(tag);
+            }
+
+            body.appendChild(meta);
+            div.appendChild(body);
+
+            return div;
+        }
+
+        function getDeclension(n, one, two, five) {
+            n = Math.abs(n) % 100;
+            const n1 = n % 10;
+            if (n > 10 && n < 20) return five;
+            if (n1 > 1 && n1 < 5) return two;
+            if (n1 === 1) return one;
+            return five;
+        }
+
+        // ============================================================
+        // CREATE RECURRING TASK ELEMENT (on main screen)
+        // ============================================================
+        function createRecurringTaskElement(rt) {
+            const div = document.createElement('div');
+            div.className = 'task-item';
+            const completed = isRecurringCompletedToday(rt);
+            if (completed) div.classList.add('completed');
+
+            const check = document.createElement('div');
+            check.className = 'task-check' + (completed ? ' checked' : '');
+            check.textContent = '✓';
+            check.addEventListener('click', function(e) {
+                e.stopPropagation();
+                toggleRecurringToday(rt.id);
+            });
+            div.appendChild(check);
+
+            const body = document.createElement('div');
+            body.className = 'task-body';
+
+            const text = document.createElement('div');
+            text.className = 'task-text';
+            text.textContent = rt.text;
+            body.appendChild(text);
+
+            const meta = document.createElement('div');
+            meta.className = 'task-meta';
+            const tag = document.createElement('span');
+            tag.className = 'tag';
+            tag.textContent = getFrequencyLabel(rt.frequency);
+            meta.appendChild(tag);
+            body.appendChild(meta);
+
+            div.appendChild(body);
+            return div;
+        }
+
+        // ============================================================
+        // TASK ACTIONS
+        // ============================================================
+        async function toggleTask(id) {
+            const task = state.tasks.find(t => t.id === id);
+            if (!task) return;
+            const nextStatus = (isCompleted(task) || isCancelled(task)) ? 'active' : 'completed';
+            if (supabaseReady) {
+                const ok = await updateTaskInSupabase(task, { status: nextStatus });
+                if (!ok) return;
+            }
+            task.status = nextStatus;
+            saveState();
+            renderMain();
+        }
+
+        async function toggleRecurringToday(id) {
+            const rt = state.recurringTasks.find(r => r.id === id);
+            if (!rt) return;
+
+            const completedToday = isRecurringCompletedToday(rt);
+            const nextLastCompleted = completedToday ? null : todayStr();
+
+            if (supabaseReady) {
+                const ok = await updateRegularTaskInSupabase(rt, {
+                    last_completed_at: nextLastCompleted
+                        ? new Date(nextLastCompleted + 'T12:00:00').toISOString()
+                        : null,
+                });
+                if (!ok) return;
+            }
+
+            rt.lastCompleted = nextLastCompleted;
+            saveState();
+            renderMain();
+        }
+
+        async function addTask(text, dueType, dueDate, priority) {
+            const task = {
+                text: text.trim(), status: 'active', priority: priority || 'normal',
+                createdAt: todayStr(), dueType: dueType || 'today', dueDate: dueDate || null, handoverCount: 0,
+            };
+            if (supabaseReady) {
+                const { data, error } = await supabaseClient.from('tasks').insert(toDbTask(task)).select().single();
+                if (error) { console.error(error); showAppNotice('Не удалось добавить дело.', true); return false; }
+                state.tasks.push(fromDbTask(data));
+            } else {
+                task.id = generateId();
+                state.tasks.push(task);
+                showAppNotice('База недоступна — задача сохранена только на этом устройстве.', true);
+            }
+            saveState(); renderMain(); return true;
+        }
+
+        async function addRecurringTask(text, frequency) {
+            const rt = {
+                text: text.trim(),
+                frequency,
+                createdAt: new Date().toISOString(),
+                lastCompleted: null,
+            };
+
+            if (supabaseReady) {
+                const payload = toDbRegularTask(rt);
+                const { data, error } = await supabaseClient
+                    .from('regular_tasks')
+                    .insert(payload)
+                    .select()
+                    .single();
+                if (error) {
+                    console.error(error);
+                    showAppNotice('Не удалось добавить регулярное дело.', true);
+                    return false;
+                }
+                state.recurringTasks.push(fromDbRegularTask(data));
+            } else {
+                rt.id = generateId();
+                state.recurringTasks.push(rt);
+                showAppNotice('База недоступна — регулярное дело сохранено только на этом устройстве.', true);
+            }
+
+            saveState();
+            renderMain();
+            return true;
+        }
+
+        async function deleteRecurringTask(id) {
+            const rt = state.recurringTasks.find(r => r.id === id);
+            if (!rt) return false;
+
+            if (supabaseReady) {
+                const { error } = await supabaseClient
+                    .from('regular_tasks')
+                    .delete()
+                    .eq('id', id);
+                if (error) {
+                    console.error(error);
+                    showAppNotice('Не удалось удалить регулярное дело.', true);
+                    return false;
+                }
+            }
+
+            state.recurringTasks = state.recurringTasks.filter(r => r.id !== id);
+            saveState();
+            renderRecurringList();
+            renderMain();
+            return true;
+        }
+
+        async function deleteTask(id) {
+            if (supabaseReady) {
+                const { error } = await supabaseClient.from('tasks').delete().eq('id', id);
+                if (error) {
+                    console.error(error);
+                    showAppNotice('Не удалось удалить задачу.', true);
+                    return false;
+                }
+            }
+            state.tasks = state.tasks.filter(t => t.id !== id);
+            saveState();
+            renderAllActive();
+            renderMain();
+            return true;
+        }
+
+        // ============================================================
+        // END SHIFT
+        // ============================================================
+        let shiftChoices = {}; // taskId -> 'handover' | 'keep' | 'cancel'
+
+        function renderEndShift() {
+            const completedTasks = state.tasks.filter(t => isCompleted(t));
+            document.getElementById('completed-count').textContent = completedTasks.length;
+            const list = document.getElementById('completed-tasks-list');
+            list.innerHTML = '';
+            if (completedTasks.length === 0) {
+                list.innerHTML = '<div class="empty-state">Нет выполненных задач</div>';
+            } else {
+                completedTasks.forEach(t => {
+                    const div = document.createElement('div');
+                    div.className = 'task-item completed';
+                    const body = document.createElement('div');
+                    body.className = 'task-body';
+                    const text = document.createElement('div');
+                    text.className = 'task-text';
+                    text.textContent = t.text;
+                    body.appendChild(text);
+                    div.appendChild(body);
+                    list.appendChild(div);
+                });
+            }
+
+            // Active tasks
+            const activeTasks = state.tasks.filter(t => isActive(t) || isHandedOver(t));
+            const container = document.getElementById('active-shift-tasks');
+            container.innerHTML = '';
+            if (activeTasks.length === 0) {
+                container.innerHTML = '<div class="empty-state">Нет активных задач</div>';
+            } else {
+                shiftChoices = {};
+                activeTasks.forEach(t => {
+                    shiftChoices[t.id] = 'keep';
+                    const row = document.createElement('div');
+                    row.className = 'shift-task-option';
+
+                    const textSpan = document.createElement('span');
+                    textSpan.className = 'task-text';
+                    textSpan.textContent = t.text;
+                    if (isHandedOver(t)) {
+                        const tag = document.createElement('span');
+                        tag.className = 'tag tag-handover';
+                        tag.textContent = 'передано ' + t.handoverCount + ' ' + getDeclension(t.handoverCount, 'раз',
+                            'раза', 'раз');
+                        textSpan.appendChild(document.createTextNode(' '));
+                        textSpan.appendChild(tag);
+                    }
+                    row.appendChild(textSpan);
+
+                    const options = document.createElement('div');
+                    options.className = 'options';
+
+                    const btnHandover = document.createElement('button');
+                    btnHandover.className = 'btn';
+                    btnHandover.textContent = 'Передать';
+                    btnHandover.dataset.action = 'handover';
+                    btnHandover.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        setShiftChoice(t.id, 'handover');
+                    });
+                    options.appendChild(btnHandover);
+
+                    const btnKeep = document.createElement('button');
+                    btnKeep.className = 'btn selected';
+                    btnKeep.textContent = 'Оставить';
+                    btnKeep.dataset.action = 'keep';
+                    btnKeep.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        setShiftChoice(t.id, 'keep');
+                    });
+                    options.appendChild(btnKeep);
+
+                    const btnCancel = document.createElement('button');
+                    btnCancel.className = 'btn';
+                    btnCancel.textContent = 'Отменить';
+                    btnCancel.dataset.action = 'cancel';
+                    btnCancel.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        setShiftChoice(t.id, 'cancel');
+                    });
+                    options.appendChild(btnCancel);
+
+                    row.appendChild(options);
+                    container.appendChild(row);
+                });
+            }
+
+            // Shift message
+            document.getElementById('shift-message-input').value = state.shiftMessage || '';
+
+            // Toggle completed list
+            document.getElementById('completed-list').style.display = 'none';
+            document.getElementById('toggle-completed-list').textContent = '▼ Показать выполненные';
+        }
+
+        function setShiftChoice(taskId, choice) {
+            shiftChoices[taskId] = choice;
+            // Update UI
+            const container = document.getElementById('active-shift-tasks');
+            const rows = container.querySelectorAll('.shift-task-option');
+            // find the row for this task
+            let targetRow = null;
+            let idx = 0;
+            const activeTasks = state.tasks.filter(t => isActive(t) || isHandedOver(t));
+            for (let i = 0; i < activeTasks.length; i++) {
+                if (activeTasks[i].id === taskId) {
+                    targetRow = rows[i];
+                    break;
+                }
+            }
+            if (targetRow) {
+                const btns = targetRow.querySelectorAll('.options .btn');
+                btns.forEach(b => {
+                    b.className = 'btn';
+                    if (b.dataset.action === choice) {
+                        if (choice === 'handover') b.classList.add('selected-handover');
+                        else if (choice === 'cancel') b.classList.add('selected-cancel');
+                        else b.classList.add('selected');
+                    }
+                });
+            }
+        }
+
+        async function completeShift() {
+            const msg = document.getElementById('shift-message-input').value.trim();
+            const activeTasks = state.tasks.filter(t => isActive(t) || isHandedOver(t));
+            const updates = [];
+            for (const t of activeTasks) {
+                const choice = shiftChoices[t.id] || 'keep';
+                if (choice === 'handover') updates.push({ task:t, status:'handed_over', handoverCount:(t.handoverCount||0)+1 });
+                if (choice === 'cancel') updates.push({ task:t, status:'cancelled', handoverCount:t.handoverCount||0 });
+            }
+            if (supabaseReady) {
+                for (const u of updates) {
+                    const ok = await updateTaskInSupabase(u.task, { status:u.status, handover_count:u.handoverCount });
+                    if (!ok) return;
+                }
+
+                const messageSaved = await saveShiftMessageToSupabase(msg);
+                if (!messageSaved) return;
+            }
+            updates.forEach(u => { u.task.status=u.status; u.task.handoverCount=u.handoverCount; });
+            state.shiftMessage = msg;
+            saveState();
+            state.userRole = null;
+            saveState();
+            showScreen('screen-login');
+            shiftChoices = {};
+        }
+
+        // ============================================================
+        // RENDER: ALL ACTIVE TASKS
+        // ============================================================
+        function renderAllActive() {
+            // High handover (>=2)
+            const highHandover = state.tasks.filter(t => (isActive(t) || isHandedOver(t)) && t.handoverCount >= 2);
+            const highList = document.getElementById('high-handover-list');
+            if (highHandover.length === 0) {
+                highList.innerHTML = '<div class="empty-state">Нет таких задач</div>';
+            } else {
+                highList.innerHTML = '';
+                highHandover.forEach(t => {
+                    highList.appendChild(createAllActiveTaskElement(t));
+                });
+            }
+
+            // Others
+            const others = state.tasks.filter(t => (isActive(t) || isHandedOver(t)) && t.handoverCount < 2);
+            const otherList = document.getElementById('other-active-list');
+            if (others.length === 0) {
+                otherList.innerHTML = '<div class="empty-state">Нет активных задач</div>';
+            } else {
+                otherList.innerHTML = '';
+                others.forEach(t => {
+                    otherList.appendChild(createAllActiveTaskElement(t));
+                });
+            }
+        }
+
+        function createAllActiveTaskElement(task) {
+            const div = document.createElement('div');
+            div.className = 'task-item';
+            if (isHandedOver(task)) div.classList.add('highlight');
+
+            const body = document.createElement('div');
+            body.className = 'task-body';
+
+            const text = document.createElement('div');
+            text.className = 'task-text';
+            text.textContent = task.text;
+            body.appendChild(text);
+
+            const meta = document.createElement('div');
+            meta.className = 'task-meta';
+            const parts = [];
+            if (task.createdAt) parts.push('создано ' + formatDate(task.createdAt));
+            if (task.priority) parts.push(getPriorityLabel(task.priority));
+            if (task.handoverCount > 0) parts.push('передач: ' + task.handoverCount);
+            if (isHandedOver(task)) parts.push('статус: передано');
+            if (isActive(task)) parts.push('активно');
+            if (task.dueType === 'custom' && task.dueDate) parts.push('до ' + formatDate(task.dueDate));
+            if (task.dueType === 'next_shift') parts.push('на след. смену');
+            meta.textContent = parts.join(' • ');
+            body.appendChild(meta);
+
+            div.appendChild(body);
+
+            // Action buttons
+            const actions = document.createElement('div');
+            actions.className = 'task-actions';
+
+            if (isActive(task) || isHandedOver(task)) {
+                const completeBtn = document.createElement('button');
+                completeBtn.className = 'btn btn-sm btn-success';
+                completeBtn.textContent = '✅ Выполнить';
+                completeBtn.addEventListener('click', async function(e) {
+                    e.stopPropagation();
+                    await toggleTask(task.id);
+                    renderAllActive();
+                });
+                actions.appendChild(completeBtn);
+            }
+
+            const cancelBtn = document.createElement('button');
+            cancelBtn.className = 'btn btn-sm btn-danger';
+            cancelBtn.textContent = '✕ Отменить';
+            cancelBtn.addEventListener('click', async function(e) {
+                e.stopPropagation();
+                if (confirm('Отменить задачу "' + task.text + '"?')) {
+                    const ok = await updateTaskInSupabase(task, { status: 'cancelled' });
+                    if (supabaseReady && !ok) return;
+                    task.status = 'cancelled';
+                    saveState();
+                    renderAllActive();
+                    renderMain();
+                }
+            });
+            actions.appendChild(cancelBtn);
+
+            div.appendChild(actions);
+
+            return div;
+        }
+
+        // ============================================================
+        // RENDER: RECURRING LIST (full)
+        // ============================================================
+        function renderRecurringList() {
+            const container = document.getElementById('recurring-list-full');
+            if (state.recurringTasks.length === 0) {
+                container.innerHTML = '<div class="empty-state">Нет регулярных дел</div>';
+                return;
+            }
+            container.innerHTML = '';
+            state.recurringTasks.forEach(rt => {
+                const card = document.createElement('div');
+                card.className = 'recurring-card';
+
+                const info = document.createElement('div');
+                info.className = 'info';
+                const title = document.createElement('div');
+                title.className = 'title';
+                title.textContent = rt.text;
+                info.appendChild(title);
+                const freq = document.createElement('div');
+                freq.className = 'freq';
+                freq.textContent = getFrequencyLabel(rt.frequency);
+                info.appendChild(freq);
+                card.appendChild(info);
+
+                const actions = document.createElement('div');
+                actions.className = 'actions';
+
+                const editBtn = document.createElement('button');
+                editBtn.className = 'btn btn-sm btn-outline';
+                editBtn.textContent = '✎';
+                editBtn.title = 'Редактировать';
+                editBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    alert('Редактирование регулярных дел пока не поддерживается.\nУдалите и создайте заново.');
+                });
+                actions.appendChild(editBtn);
+
+                const delBtn = document.createElement('button');
+                delBtn.className = 'btn btn-sm btn-danger';
+                delBtn.textContent = '✕';
+                delBtn.title = 'Удалить';
+                delBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    if (confirm('Удалить регулярное дело "' + rt.text + '"?')) {
+                        deleteRecurringTask(rt.id);
+                    }
+                });
+                actions.appendChild(delBtn);
+
+                card.appendChild(actions);
+                container.appendChild(card);
+            });
+        }
+
+        // ============================================================
+        // UI EVENT BINDING
+        // ============================================================
+
+        // -- Login --
+        document.querySelectorAll('[data-role]').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const role = this.dataset.role;
+                state.userRole = role;
+                saveState();
+                showScreen('screen-main');
+                renderMain();
+                // Reset shift choices
+                shiftChoices = {};
+            });
+        });
+
+        // -- Logout --
+        document.getElementById('btn-logout').addEventListener('click', function() {
+            state.userRole = null;
+            saveState();
+            showScreen('screen-login');
+            shiftChoices = {};
+        });
+
+        // -- Add task --
+        document.getElementById('btn-add-task').addEventListener('click', function() {
+            document.getElementById('add-task-text').value = '';
+            document.getElementById('add-task-date').value = '';
+            // Reset to today
+            document.querySelectorAll('#due-type-group .radio-option').forEach(el => el.classList.remove('selected'));
+            document.querySelector('#due-type-group .radio-option[data-value="today"]').classList.add('selected');
+            document.querySelector('#due-type-group input[value="today"]').checked = true;
+            document.getElementById('custom-date-wrapper').style.display = 'none';
+            // Reset priority
+            document.querySelectorAll('#priority-group .radio-option').forEach(el => el.classList.remove('selected'));
+            document.querySelector('#priority-group .radio-option[data-value="normal"]').classList.add('selected');
+            document.querySelector('#priority-group input[value="normal"]').checked = true;
+            showScreen('screen-add-task');
+        });
+
+        document.getElementById('btn-add-cancel').addEventListener('click', function() {
+            showScreen('screen-main');
+            renderMain();
+        });
+
+        // Due type radio
+        document.querySelectorAll('#due-type-group .radio-option').forEach(el => {
+            el.addEventListener('click', function() {
+                document.querySelectorAll('#due-type-group .radio-option').forEach(o => o.classList.remove(
+                'selected'));
+                this.classList.add('selected');
+                this.querySelector('input[type="radio"]').checked = true;
+                const val = this.dataset.value;
+                document.getElementById('custom-date-wrapper').style.display = val === 'custom' ? 'block' :
+                    'none';
+            });
+        });
+
+        // Priority radio
+        document.querySelectorAll('#priority-group .radio-option').forEach(el => {
+            el.addEventListener('click', function() {
+                document.querySelectorAll('#priority-group .radio-option').forEach(o => o.classList.remove(
+                'selected'));
+                this.classList.add('selected');
+                this.querySelector('input[type="radio"]').checked = true;
+            });
+        });
+
+        document.getElementById('btn-add-task-submit').addEventListener('click', async function() {
+            const text = document.getElementById('add-task-text').value.trim();
+            if (!text) {
+                alert('Пожалуйста, введите текст задачи.');
+                return;
+            }
+            const dueType = document.querySelector('#due-type-group input[type="radio"]:checked').value;
+            let dueDate = null;
+            if (dueType === 'custom') {
+                dueDate = document.getElementById('add-task-date').value;
+                if (!dueDate) {
+                    alert('Пожалуйста, выберите дату.');
+                    return;
+                }
+            }
+            const priority = document.querySelector('#priority-group input[type="radio"]:checked').value;
+            const added = await addTask(text, dueType, dueDate, priority);
+            if (added) { showScreen('screen-main'); renderMain(); }
+        });
+
+        // -- End shift --
+        document.getElementById('btn-end-shift').addEventListener('click', function() {
+            if (state.tasks.filter(t => isActive(t) || isHandedOver(t)).length === 0 &&
+                state.tasks.filter(t => isCompleted(t)).length === 0) {
+                // Just go to end shift screen anyway
+            }
+            renderEndShift();
+            showScreen('screen-end-shift');
+        });
+
+        document.getElementById('btn-end-cancel').addEventListener('click', function() {
+            showScreen('screen-main');
+            renderMain();
+        });
+
+        document.getElementById('toggle-completed-list').addEventListener('click', function() {
+            const list = document.getElementById('completed-list');
+            if (list.style.display === 'none') {
+                list.style.display = 'block';
+                this.textContent = '▲ Скрыть выполненные';
+            } else {
+                list.style.display = 'none';
+                this.textContent = '▼ Показать выполненные';
+            }
+        });
+
+        document.getElementById('btn-end-shift-submit').addEventListener('click', async function() {
+            if (confirm('Завершить смену? Все выбранные действия будут применены.')) {
+                await completeShift();
+            }
+        });
+
+        // -- All active --
+        document.getElementById('btn-all-active').addEventListener('click', function() {
+            renderAllActive();
+            showScreen('screen-all-active');
+        });
+
+        document.getElementById('btn-all-back').addEventListener('click', function() {
+            showScreen('screen-main');
+            renderMain();
+        });
+
+        // -- Recurring --
+        document.getElementById('btn-recurring').addEventListener('click', function() {
+            renderRecurringList();
+            showScreen('screen-recurring');
+        });
+
+        document.getElementById('btn-recurring-back').addEventListener('click', function() {
+            showScreen('screen-main');
+            renderMain();
+        });
+
+        // -- Add recurring --
+        document.getElementById('btn-add-recurring').addEventListener('click', function() {
+            document.getElementById('recurring-text').value = '';
+            document.getElementById('recurring-interval').value = 3;
+            // Reset freq
+            document.querySelectorAll('#recurring-freq-group .radio-option').forEach(el => el.classList.remove(
+            'selected'));
+            document.querySelector('#recurring-freq-group .radio-option[data-value="daily"]').classList.add('selected');
+            document.querySelector('#recurring-freq-group input[value="daily"]').checked = true;
+            document.getElementById('every-n-wrapper').style.display = 'none';
+            document.getElementById('weekly-wrapper').style.display = 'none';
+            // Reset weekly day
+            document.querySelectorAll('#weekly-day-group .radio-option').forEach(el => el.classList.remove('selected'));
+            document.querySelector('#weekly-day-group .radio-option[data-value="4"]').classList.add('selected');
+            document.querySelector('#weekly-day-group input[value="4"]').checked = true;
+            showScreen('screen-add-recurring');
+        });
+
+        document.getElementById('btn-add-recurring-cancel').addEventListener('click', function() {
+            showScreen('screen-recurring');
+            renderRecurringList();
+        });
+
+        // Recurring freq radio
+        document.querySelectorAll('#recurring-freq-group .radio-option').forEach(el => {
+            el.addEventListener('click', function() {
+                document.querySelectorAll('#recurring-freq-group .radio-option').forEach(o => o.classList
+                    .remove('selected'));
+                this.classList.add('selected');
+                this.querySelector('input[type="radio"]').checked = true;
+                const val = this.dataset.value;
+                document.getElementById('every-n-wrapper').style.display = val === 'every_n' ? 'block' :
+                    'none';
+                document.getElementById('weekly-wrapper').style.display = val === 'weekly' ? 'block' :
+                    'none';
+            });
+        });
+
+        document.querySelectorAll('#weekly-day-group .radio-option').forEach(el => {
+            el.addEventListener('click', function() {
+                document.querySelectorAll('#weekly-day-group .radio-option').forEach(o => o.classList
+                    .remove('selected'));
+                this.classList.add('selected');
+                this.querySelector('input[type="radio"]').checked = true;
+            });
+        });
+
+        document.getElementById('btn-add-recurring-submit').addEventListener('click', async function() {
+            const text = document.getElementById('recurring-text').value.trim();
+            if (!text) {
+                alert('Пожалуйста, введите текст дела.');
+                return;
+            }
+            const freqType = document.querySelector('#recurring-freq-group input[type="radio"]:checked').value;
+            let frequency = {};
+            if (freqType === 'daily') {
+                frequency = { type: 'daily' };
+            } else if (freqType === 'every_n') {
+                const interval = parseInt(document.getElementById('recurring-interval').value) || 3;
+                frequency = { type: 'every_n', interval: Math.max(1, interval) };
+            } else if (freqType === 'weekly') {
+                const day = parseInt(document.querySelector('#weekly-day-group input[type="radio"]:checked').value) || 4;
+                frequency = { type: 'weekly', dayOfWeek: day };
+            }
+            const added = await addRecurringTask(text, frequency);
+            if (added) {
+                showScreen('screen-recurring');
+                renderRecurringList();
+            }
+        });
+
+        // ============================================================
+        // INIT
+        // ============================================================
+        function init() {
+            const hasData = loadState();
+            if (!hasData) {
+                state = {
+                    userRole: null,
+                    tasks: [],
+                    recurringTasks: [],
+                    shiftMessage: '',
+                    completedToday: 0,
+                };
+            } else {
+                // Ensure all fields exist for backward compatibility.
+                state.tasks = Array.isArray(state.tasks) ? state.tasks : [];
+                state.recurringTasks = Array.isArray(state.recurringTasks) ? state.recurringTasks : [];
+                state.shiftMessage = state.shiftMessage || '';
+                state.tasks.forEach(t => {
+                    if (t.handoverCount === undefined) t.handoverCount = 0;
+                    if (!t.dueType) t.dueType = 'today';
+                    if (!t.priority) t.priority = 'normal';
+                });
+                state.recurringTasks.forEach(rt => {
+                    if (!rt.lastCompleted) rt.lastCompleted = null;
+                    if (!rt.frequency) rt.frequency = { type: 'daily' };
+                });
+                saveState();
+            }
+
+            // If user was logged in, go to main.
+            if (state.userRole) {
+                showScreen('screen-main');
+                renderMain();
+            } else {
+                showScreen('screen-login');
+            }
+
+            document.getElementById('add-task-date').value = todayStr();
+        }
+
+        async function bootstrap() {
+            init();
+            try {
+                // Supabase is the source of truth for shared data.
+                await loadAllFromSupabase();
+                supabaseReady = true;
+                saveState();
+                if (state.userRole) renderMain();
+            } catch (error) {
+                console.error('Supabase connection error:', error);
+                supabaseReady = false;
+                showAppNotice('Не удалось подключиться к общей базе. Работает локальная версия.', true);
+                if (state.userRole) renderMain();
+            }
+        }
+        bootstrap();
+    </script>
+</body>
+</html>
